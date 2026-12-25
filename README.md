@@ -212,58 +212,9 @@ notable_contributions:
 </details>
 
 <details>
-<summary><b>C: ESM Kernel Module</b> (click to expand)</summary>
+<summary><b>C: ESM Kernel Module</b></summary>
 
-<sub><a href="https://github.com/esm-android/kernel-msm-esm/blob/esm/kernel/esm.c">View source</a></sub>
-
-```c
-/*
- * ESM (Event Stream Model) - Push-based event delivery for Android
- *
- * Replaces polling-based event handling with direct event push to applications.
- * This reduces latency and power consumption by eliminating polling loops.
- *
- * Copyright (C) 2025
- *
- * Based on research by Stephen Marz and Brad Vander Zanden, University of Tennessee
- */
-
-#include <linux/kernel.h>
-#include <linux/syscalls.h>
-#include <linux/slab.h>
-#include <linux/spinlock.h>
-#include <linux/wait.h>
-#include <linux/sched.h>
-#include <linux/sched/signal.h>
-#include <linux/kfifo.h>
-#include <linux/input.h>
-#include <linux/uaccess.h>
-#include <linux/hashtable.h>
-#include <linux/fs.h>
-#include <linux/file.h>
-#include <uapi/linux/esm.h>
-
-/* ESM constants */
-#define ESM_EVENT_QUEUE_SIZE    256     /* Events per registered device */
-#define ESM_MAX_DEVICES         32      /* Max input devices per process */
-#define ESM_HASH_BITS           6       /* Hash table size for device lookup */
-
-/*
- * Global list of all ESM contexts (for esm_push_event reverse lookup)
- * Protected by esm_global_lock
- *
- * TODO: Optimize by adding ESM context pointer directly to task_struct
- */
-static LIST_HEAD(esm_context_list);
-static DEFINE_SPINLOCK(esm_global_lock);
-
-/*
- * ESM device registration structure
- *
- * Each registered input device gets one of these.
- * Uses kfifo for event queue (fixes Android 7 linked-list jitter issue).
-// ... (see full source)
-```
+<a href="https://github.com/esm-android/kernel-msm-esm/blob/esm/kernel/esm.c">View source on GitHub</a>
 </details>
 
 <details>
